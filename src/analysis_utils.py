@@ -93,7 +93,6 @@ def plot_blood_pressure(df):
     return fig
 
 
-class HealthAnalyzer:
 
     def get_correlation_matrix(self):
         """

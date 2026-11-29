@@ -438,10 +438,7 @@ class HealthAnalyzer:
         }
 
         return summary
-
-    def __init__(self, df):
-        self.df = df
-
+    
     def compare_regression_models(
         self,
         test_size=0.20,
