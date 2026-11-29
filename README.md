@@ -1,49 +1,113 @@
-# Hälsostudie – Del 1
+# Hälsostudie – Statistisk dataanalys och Pythonprogrammering
 
 ## Om projektet
 
-Det här projektet är en individuell examinationsuppgift
-där jag analyserar data från en hälsostudie med Python.
+Det här projektet är en individuell examination inom kursen Pythonprogrammering och statistisk dataanalys.
 
-Syftet är att undersöka deltagarnas hälsodata med
-hjälp av statistik, visualiseringar och simuleringar.
+Syftet med projektet är att analysera ett hälsodataset med hjälp av statistiska metoder, visualiseringar, objektorienterad programmering och maskininlärning.
+
+Jag undersöker bland annat samband mellan ålder, blodtryck, vikt, kolesterol, rökvanor och sjukdomsförekomst.
+
+Projektet är uppdelat i två delar som finns på separata GitHub-brancher.
+
+## Del 1 – Statistisk dataanalys
+
+Branch: [del1](https://github.com/ktpzclau1/health-study/tree/del1)
+
+I Del 1 har jag arbetat med:
+
+- Beskrivande statistik
+- Statistiska visualiseringar
+- Simulering med NumPy
+- Konfidensintervall med t-fördelning och bootstrap
+- Hypotesprövning
+- Statistisk styrka genom power-simulering
+- Tolkning och jämförelse av statistiska resultat
+
+## Del 2 – Pythonprogrammering och fördjupad analys
+
+Branch: [del2](https://github.com/ktpzclau1/health-study/tree/del2)
+
+I Del 2 har jag vidareutvecklat projektet genom att arbeta med:
+
+- Funktioner och Python-moduler
+- Objektorienterad programmering
+- En egen HealthAnalyzer-klass
+- Felhantering och automatiska tester
+- Enkel linjär regression
+- Multipel linjär regression
+- Korrelationsanalys
+- Fördjupade visualiseringar
+- Modellutvärdering med MAE, RMSE och R²
+- Jämförelse mellan regressionsmodeller och en baslinjemodell
+- Residualanalys och standardisering av förklarande variabler
 
 ## Dataset
 
-Datasetet innehåller 800 deltagare och information om:
+Datasetet innehåller 800 observationer och nio kolumner.
 
-- Ålder och kön
-- Längd och vikt
-- Systoliskt blodtryck
-- Kolesterol
-- Rökvanor
-- Sjukdomsstatus
+| Kolumn | Beskrivning |
+|---|---|
+| id | Deltagarens identifierare |
+| age | Ålder |
+| sex | Kön |
+| height | Längd |
+| weight | Vikt |
+| systolic_bp | Systoliskt blodtryck |
+| cholesterol | Kolesterol |
+| smoker | Rökvanor |
+| disease | Sjukdomsstatus, 0 eller 1 |
 
-## Genomförda analyser
+Datasetet finns i `data/health_study_dataset.csv`.
 
-1. Beskrivande statistik
-2. Visualisering av hälsodata
-3. Simulering med NumPy
-4. Konfidensintervall
-5. Hypotesprövning med Welchs t-test
-6. Power-simulering
+## Projektstruktur
 
-## Tekniker och bibliotek
+```text
+health-study/
+├── data/
+│   └── health_study_dataset.csv
+├── src/
+│   ├── __init__.py
+│   ├── analysis_utils.py
+│   └── health_analyzer.py
+├── health_study_del1.ipynb
+├── health_study_del2.ipynb
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
-- Python 3.14
-- Pandas
+## Teknik och bibliotek
+
+Projektet är utvecklat med Python 3.14 i Visual Studio Code och Jupyter Notebook.
+
+De huvudsakliga biblioteken är:
+
 - NumPy
+- Pandas
 - Matplotlib
 - Seaborn
 - SciPy
-- Jupyter Notebook
+- Scikit-learn
 
-## Köra projektet
+## Installation
 
-Skapa och aktivera en virtuell miljö:
+Klona projektet och välj Del 2:
+
+```powershell
+git clone -b del2 https://github.com/ktpzclau1/health-study.git
+cd health-study
+```
+
+Skapa en virtuell miljö med Python 3.14:
 
 ```powershell
 py -3.14 -m venv .venv
+```
+
+Aktivera miljön i Windows PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
@@ -53,22 +117,42 @@ Installera biblioteken:
 python -m pip install -r requirements.txt
 ```
 
-Öppna sedan `health_study_del1.ipynb` i VS Code
-och välj Python-miljön från `.venv`.
+Öppna projektet i Visual Studio Code och välj Python-miljön från `.venv` som kernel.
 
-Kör notebookens alla celler från början till slut.
+Öppna `health_study_del2.ipynb` och kör alla celler från början.
+
+För Del 1 används motsvarande notebook och requirements.txt på branchen `del1`.
 
 ## Reproducerbarhet
 
-Datasetet läses in med en relativ sökväg.
-Simuleringarna använder fasta slumpfrön så att
-resultaten kan återskapas.
+Jag använder relativa sökvägar för att läsa in datasetet.
+
+Jag använder fasta slumptillstånd i simuleringar och vid uppdelning av träningsdata och testdata för att göra resultaten reproducerbara.
+
+Bibliotekens versioner finns dokumenterade i requirements.txt.
+
+## Slutsats och reflektion
+
+Genom projektet har jag fått en bättre förståelse för hur Python kan användas för statistisk dataanalys och maskininlärning.
+
+Jag har också lärt mig hur funktioner, klasser och moduler kan göra ett analysprojekt mer organiserat och återanvändbart.
+
+Resultaten visar statistiska samband i datasetet, men de ska inte tolkas som bevis för medicinska orsakssamband.
+
+Mer detaljerade resultat, metodmotiveringar och diskussioner finns i respektive notebook.
 
 ## Källor
 
-- https://numpy.org/doc/stable/
-- https://pandas.pydata.org/docs/
-- https://docs.scipy.org/doc/scipy/
-- https://matplotlib.org/stable/
-- https://seaborn.pydata.org/
-```
+- [Python Documentation](https://docs.python.org/3/)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+- [Seaborn Documentation](https://seaborn.pydata.org/)
+- [SciPy Documentation](https://docs.scipy.org/doc/scipy/)
+- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+
+## Författare
+
+Claudia Ramos
+
+Individuell examination – Pythonprogrammering och statistisk dataanalys.
